@@ -27,7 +27,7 @@ function submitChoice(choice){
  let e=player.events.find(x=>x.run===id&&x.q===q)
  round(player.runs.find(r=>r.id===id),e)
  let fresh=player.badges.filter(x=>!old.includes(x))
- if(fresh.length)notify('🏆 '+fresh.join(' • '))
+ if(fresh.length)notify('🏆 '+fresh.map(badgeName).join(' • '))
  if(e.ok!==null)chime(e.ok)
  })
 }

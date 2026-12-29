@@ -1,5 +1,16 @@
 const $=s=>document.querySelector(s), main=$('main'), faces=['🦊','🐼','🐸','🐯','🐨','🐙']
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const goaBadges = [
+ {id:'First Blood',name:'Borem!',icon:'☀',hint:'Ace the first campaign question'},
+ {id:'Getting Started',name:'Poi & Chai',icon:'🥖',hint:'Finish Level 1'},
+ {id:'Sharpshooter',name:'Bebinca Boss',icon:'🍰',hint:'Perfect full level'},
+ {id:'Unstoppable',name:'Feni Fire',icon:'🔥',hint:'10 in a row in campaign'},
+ {id:'Halfway Hero',name:'Halfway to Anjuna',icon:'🏖️',hint:'Finish half the questions'},
+ {id:'Comeback King',name:'Vindaloo Comeback',icon:'🌶️',hint:'Recover 10 different mistakes'},
+ {id:'The Scholar',name:'Susegad Scholar',icon:'🥥',hint:'Finish the campaign'},
+ {id:'Final Boss Slayer',name:'Urrak Patrao',icon:'🏆',hint:'Score 90% on Final Boss'}
+]
+const badgeName=id=>goaBadges.find(b=>b.id===id)?.name||id
 let db,bank=[],player,face=0,room,timer,toastTimer,busy=false,screen=0
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'0%', sum=list=>list.reduce((v,e)=>v+e.xp,0)
 const ranked=()=>player.events.filter(e=>e.ranked)
@@ -9,7 +20,7 @@ function show(html){
  if(room){db.removeChannel(room);room=null}
  main.innerHTML=html;main.focus();window.scrollTo(0,0)
 }
-for(let key of ['light','still','sound']){
+for(let key of ['dusk','still','sound']){
  let input=$('#'+key)
  input.checked=localStorage[key]==='1'||(key==='still'&&!localStorage[key]&&matchMedia('(prefers-reduced-motion: reduce)').matches)
  input.onchange=()=>{localStorage[key]=+input.checked;document.body.classList.toggle(key,input.checked)}
@@ -35,9 +46,9 @@ async function play(action,payload={}){
 }
 function home(){player?choose(0):welcome()}
 function welcome(){
- show(`<div class="landing"><section class="intro"><div class="tag">CMA FINAL &nbsp; / &nbsp; 8 PAPERS</div><h1>the susegad<br><em>study.</em></h1><p>Pick a paper, take ten questions at a time and compare scores with friends.</p>
- <div class="art" aria-hidden="true"><div class="orbit"></div><div class="tile"><b>☼</b></div><strong>✦</strong><strong>✦</strong><strong>✧</strong></div></section>
- <form class="card" onsubmit="join(event)"><small>PLAYER SETUP</small><h2>Choose your player</h2>
+ show(`<div class="landing"><section class="intro"><div class="tag">CMA FINAL &nbsp; / &nbsp; 8 PAPERS</div><h1>the susegad<br><em>study.</em></h1><p>A little sunshine, a little study. Pick a paper, take ten questions at a time and compete with friends.</p>
+ <div class="goa-line" aria-hidden="true"><span>☀</span><span>~ ~ ~</span><span>GOA</span></div></section>
+ <form class="card" onsubmit="join(event)"><small>PLAYER SETUP</small><h2>Borem! Choose your player</h2>
  <label for="nickname">Display name</label><input id="nickname" required maxlength="24" placeholder="Enter a name" autocomplete="nickname">
  <label>Pick an avatar</label><div class="faces">${faces.map((f,i)=>`<button type="button" aria-pressed="${face===i}" onclick="pick(${i})">${f}</button>`).join('')}</div>
  <button class="primary">Start new game &nbsp; →</button><button type="button" onclick="resume()">Resume game</button>
@@ -99,12 +110,12 @@ function subjects(){
  let stats=player.overview||[],n=stats.reduce((s,x)=>s+x.attempts,0),xp=stats.reduce((s,x)=>s+x.xp,0)
  let saved=player.runs.find(r=>r.paper===0&&r.pos<r.ids.length)
  show(`<div class="row"><b>${faces[player.face]} &nbsp; ${esc(player.name)}</b><button onclick="welcome()">Player screen</button></div>
- <div class="shelf"><small>CMA FINAL &nbsp; / &nbsp; ${xp.toLocaleString()} XP</small><h1>Choose a <em>subject.</em></h1>
+ <div class="shelf"><small>CMA FINAL &nbsp; / &nbsp; ${xp.toLocaleString()} XP</small><h1>Pick your <em>paper.</em></h1>
  <p>${n} of ${all.length.toLocaleString()} cards complete · ${pct(n,all.length)} overall</p>
  <progress max="${all.length}" value="${n}"></progress></div>
  <div class="books">${papers.map((p,i)=>{
  const a=stats.find(x=>x.paper===p)||{attempts:0,xp:0},total=all.filter(q=>q.paper===p).length
- return `<button class="book" onclick="choose(${p})" style="--accent:${['#77d5ff','#a797ff','#55e6bb','#fbb987'][i%4]}"><small>PAPER ${label(p)} <span>↗</span></small><h3>${esc(title(p))}</h3><div>${Math.ceil(total/10)} levels · ${a.attempts}/${total} complete</div><progress max="${total}" value="${a.attempts}"></progress>${a.xp} XP · ${a.scored?pct(a.hits,a.scored)+' accuracy':'Start studying'}</button>`
+ return `<button class="book" onclick="choose(${p})" style="--accent:${['#007d78','#a64a32','#397140','#a36508'][i%4]}"><small>PAPER ${label(p)} <span>↗</span></small><h3>${esc(title(p))}</h3><div>${Math.ceil(total/10)} levels · ${a.attempts}/${total} complete</div><progress max="${total}" value="${a.attempts}"></progress>${a.xp} XP · ${a.scored?pct(a.hits,a.scored)+' accuracy':'Start studying'}</button>`
  }).join('')}</div>
  <h3>Across all subjects</h3><div class="grid"><button onclick="start('Mixed Practice')">Mixed Practice<small>10 unlocked questions</small></button><button ${n===all.length?'':'disabled'} onclick="start('Ultimate Boss')">Ultimate Boss<small>${n===all.length?'30 questions':'Complete all 8 subjects'}</small></button><button onclick="leader()">Global rankings ↗</button></div>
  ${saved?`<button onclick="round(player.runs.find(r=>r.id==='${saved.id}'))">Resume ${saved.mode}</button>`:''}`)
