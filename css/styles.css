@@ -91,3 +91,12 @@ select{max-width:100%;background:var(--panel);color:var(--ink);border:1px solid 
 @media(max-width:760px){.landing{display:block;max-width:470px;margin:auto}.goa-line{margin:16px 0 22px;padding-top:12px}.goa-line span:first-child{width:40px;height:40px;font-size:25px}main{margin-top:10px}.intro{padding:0}.intro p{font-size:16px}.grid{grid-template-columns:1fr}header{padding:10px 3%}h1{font-size:46px}.faces button{min-height:40px}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.levels button{padding:10px}.levels .card{padding:12px}small{letter-spacing:.4px}.row{gap:6px}.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.books{grid-template-columns:1fr}.book{padding:19px}.book h3{font-size:20px}header{flex-wrap:wrap}nav{gap:2px}#brand{gap:5px}#brand i{width:30px;height:30px;font-size:23px}nav button{font-size:14px}.option{padding:10px;gap:9px}.landing h1{font-size:48px}}
 @media(max-width:360px){.badge-grid{grid-template-columns:1fr}.landing h1{font-size:42px}#brand{font-size:15px}}
+
+/* Email account forms */
+.auth-card input:not([type=checkbox]){display:block;padding:13px 15px;width:100%;background:var(--bg);min-height:48px}
+.auth-card label{margin-top:14px}
+.auth-card .auth-message{border:1px solid var(--line);border-left:4px solid var(--sea);background:var(--active);padding:12px;border-radius:10px;margin:12px 0;font-size:14px}
+.auth-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:12px}
+.auth-links button{background:transparent;border:0;font-size:13px;color:var(--mint);padding:5px 8px;min-height:42px}
+.auth-card h2{margin-bottom:14px}
+@media(max-width:360px){.auth-links{flex-direction:column}}
